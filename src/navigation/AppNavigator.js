@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { useSelector } from 'react-redux';
 import { Image, Text, View, StyleSheet, useColorScheme, Platform } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { light, dark } from '../theme/colors';
 
 // Тема навигации = палитра сайта (src/theme/colors.js): заголовки, таб-бар, фон.
@@ -104,6 +105,8 @@ const ProfileStack = makeTabStack('ProfileMain', ProfileScreen, 'Профиль'
 export default function AppNavigator() {
   const scheme = useColorScheme();
   const palette = scheme === 'dark' ? dark : light;
+  // своя высота таб-бара отключает авто-отступ под системную панель (3 кнопки Android, полоска iPhone) — добавляем вручную
+  const { bottom } = useSafeAreaInsets();
   return (
     <NavigationContainer theme={makeNavTheme(palette)}>
       <Tab.Navigator
@@ -115,8 +118,8 @@ export default function AppNavigator() {
             backgroundColor: palette.headerBg,
             borderTopWidth: 1,
             borderTopColor: palette.divider,
-            height: 60,
-            paddingBottom: 5,
+            height: 60 + bottom,
+            paddingBottom: 5 + bottom,
           },
           headerShown: false,
         }}
