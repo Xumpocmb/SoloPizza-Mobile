@@ -11,6 +11,7 @@ npm test          # тесты Jest
 ```
 
 ## Сборка
+Пошагово, со сторами: [BUILD.md](BUILD.md).
 ```sh
 npx eas-cli build --platform android --profile preview   # APK/AAB в облаке EAS
 npx eas-cli build --platform ios --profile preview       # нужен аккаунт Apple Developer
